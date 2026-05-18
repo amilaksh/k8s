@@ -1,0 +1,20 @@
+kind: Pod
+apiVersion: v1
+metadata:
+  name: mypod2
+
+
+spec: 
+  containers:
+    - name: c1
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo 'Container c01 is running'; sleep 5000; done"]
+
+      volumeMounts:
+      - mountPath: /tmp/contdir
+        name: testvolume
+
+  volumes: 
+  - name: testvolume
+    hostPath:
+      path: /tmp/hostdir

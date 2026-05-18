@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mysecondpod
+  annotations:
+    description: "this is my second pod"
+spec:
+  containers:
+  - name: c200
+    image: ubuntu
+    command: ["/bin/bash", "-c", "while true; do echo i love ranu; sleep 5; done"]

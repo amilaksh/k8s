@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: demoservice
+spec:
+  selector:
+    objtype: deployment   # matches deployment labels
+  ports:
+    - port: 80
+      targetPort: 80      # fixed capitalization
+  type: LoadBalancer          # internal access only    

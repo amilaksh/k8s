@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata: 
+  name: mypod
+  
+spec:
+  containers:
+    - name: c1
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo 'container C1 is running'; sleep 5; done"]
+
+
+      volumeMounts:
+        - name: podvol
+          mountPath: "/tmp/c1dir"
+
+    - name: c2
+      image: ubuntu
+      command: ["/bin/bash", "-c", "while true; do echo 'container C2 is running'; sleep 5; done"]
+
+      volumeMounts:
+        - name: podvol
+          mountPath: "/tmp/c21dir"
+
+  volumes:
+        - name: podvol
+          emptyDir: {}

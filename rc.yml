@@ -1,0 +1,20 @@
+kind: ReplicationController
+apiVersion: v1
+metadata: 
+  name: myreplicacontroller
+
+spec:
+  replicas: 2
+  selector:
+    name: sai   # change kiya
+  template:
+    metadata:
+      labels:
+        name: sai  # ab dono match
+        
+    spec:
+      containers:
+      - name: c00
+        image: ubuntu
+        command: ["/bin/bash","-c","while true; do echo hello; sleep 5; done"]
+

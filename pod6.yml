@@ -1,0 +1,14 @@
+kind: Pod
+apiVersion: v1
+metadata: 
+  name: testpod2
+  labels:
+
+    days: sat
+    cource: physics
+
+spec:
+  containers:
+    - name: c01
+      image: ubuntu
+      command: ["/bin/bash","-c","while true; do echo hello-sai;sleep 5;done"]

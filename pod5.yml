@@ -1,0 +1,14 @@
+kind: Pod
+apiVersion: v1
+metadata: 
+   name: testlabel
+   labels: 
+     class: kubernet
+     cource: devops
+     days: friday 
+spec:
+  containers:
+  - name: c00
+    image: ubuntu
+    command: ["/bin/bash","-c","while true; do echo hello ranu; sleep 5; done"]
+
